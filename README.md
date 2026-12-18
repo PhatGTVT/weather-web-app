@@ -34,3 +34,18 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Kiến trúc Component & Vị trí đặt State
+
+```text
+HomePage (app/page.tsx - Server Component)
+└── WeatherDashboard (state: location, status, data, errorMessage)
+    ├── RefreshButton (nhận props: onRefresh, disabled)
+    ├── SearchForm (state cục bộ: inputValue, validationError từ Zod)
+    └── WeatherContent (nhận props: status, data, errorMessage)
+        └── HourlyTimeline (state cục bộ: activeTab = "past24h" | "next24h")
+```
+
+- `WeatherDashboard` là component cha gần nhất chứa chung `SearchForm`, `RefreshButton` và `WeatherContent` nên giữ `location`, `status`, `data`, `errorMessage`.
+- `SearchForm` tự giữ state ô nhập và lỗi validate Zod trước khi gọi `onSearch`.
+- `HourlyTimeline` tự giữ state tab đang chọn; mảng giờ hiển thị được suy ra trực tiếp trong render, không dùng `useEffect`.
